@@ -33,8 +33,8 @@ class Parish_Listings {
         add_action( 'add_meta_boxes', array( $this, 'add_meta_boxes' ) );
         add_action( 'save_post_parish_listing', array( $this, 'save_meta_box' ) );
         add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_styles' ) );
-        add_action( 'wp_ajax_parish_listings_paginate', array( $this, 'ajax_paginate' ) );
-        add_action( 'wp_ajax_nopriv_parish_listings_paginate', array( $this, 'ajax_paginate' ) );
+        // Pagination AJAX hooks removed: no nonce was ever issued for them, so they were
+        // unreachable, and per_page was unbounded. ajax_paginate() is kept unused.
         add_shortcode( 'parish_listings', array( $this, 'shortcode_handler' ) );
     }
 
@@ -238,7 +238,24 @@ class Parish_Listings {
     /**
      * Shortcode Handler
      */
-    public function shortcode_handler( $atts ) {
+    /**
+     * Re-entrancy guard: an item whose content contains this shortcode would
+     * otherwise render the list inside itself forever (fatal error / 500).
+     */
+    public function shortcode_handler($atts) {
+        static $depth = 0;
+        if ($depth > 0) {
+            return '';
+        }
+        $depth++;
+        try {
+            return $this->shortcode_handler_inner($atts);
+        } finally {
+            $depth--;
+        }
+    }
+
+    private function shortcode_handler_inner( $atts ) {
         $atts = shortcode_atts( array(
             'category'     => '',
             'limit'        => -1,

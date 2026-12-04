@@ -3,7 +3,8 @@
  * Plugin Name: Listings
  * Plugin URI: https://github.com/nonatech-uk/wp-listings
  * Description: Display categorized listings (facilities, businesses, events, etc.) with metadata-driven content and flexible shortcode options.
- * Version: 1.0.0
+ * Version: 1.0.2
+ * Update URI: https://github.com/nonatech-uk/wp-listings
  * Author:
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -16,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define plugin constants
-define( 'PARISH_LISTINGS_VERSION', '1.0.1' );
+define( 'PARISH_LISTINGS_VERSION', '1.0.2' );
 define( 'PARISH_LISTINGS_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PARISH_LISTINGS_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 

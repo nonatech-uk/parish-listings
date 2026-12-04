@@ -130,17 +130,7 @@ Theme colors:
 
 ## Migration from Business Directory Plugin
 
-A migration script is included at `migrate-from-bdp.php`. Run it once after installation to import existing listings:
-
-```bash
-# Via PHP CLI in the WordPress container
-php /path/to/wp-content/plugins/parish-listings/migrate-from-bdp.php
-```
-
-Or visit the script URL while logged in as admin:
-```
-/wp-content/plugins/parish-listings/migrate-from-bdp.php?run=1
-```
+The one-off BDP migration script (`migrate-from-bdp.php`) was removed after the migration was complete; it was web-reachable and had no CSRF protection. Retrieve it from git history if ever needed again, and run it via CLI only.
 
 ## File Structure
 
@@ -154,7 +144,6 @@ parish-listings/
 ├── assets/
 │   └── css/
 │       └── parish-listings.css   # Styles
-└── migrate-from-bdp.php          # Migration script
 ```
 
 ## Requirements
